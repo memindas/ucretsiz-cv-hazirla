@@ -64,7 +64,18 @@ body {
   border-bottom: 1px solid var(--border-color);
 }
 
-.editor-header h1 {
+.brand-logo-link {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.brand-logo {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.editor-header h2 {
   font-size: 1.5rem;
   font-weight: 800;
   background: linear-gradient(135deg, #4f46e5, #ec4899);
@@ -438,12 +449,6 @@ input:focus, textarea:focus {
   --cv-accent: #3b82f6;
 }
 
-/* Bölümlerin JS ile "order" özelliğiyle yeniden sıralanabilmesi için */
-.cv-main-col, .cv-side-col {
-  display: flex;
-  flex-direction: column;
-}
-
 .cv-empty-hint {
   color: #999;
   font-style: italic;
@@ -756,18 +761,19 @@ input:focus, textarea:focus {
   width: 100%;
 }
 .theme-creative .cv-side-col {
-  width: 35%;
   background: #111827;
   color: white;
   padding: 40px 30px;
 }
 .theme-creative .cv-main-col {
-  width: 65%;
   padding: 40px;
   background: #fdfdfd;
 }
-/* We need to inject the header info into the side col for creative theme via JS or CSS trick. 
-   Since we don't want complex JS swapping, let's just make the header block part of the side-col visually via grid */
+/* We need to inject the header info into the side col for creative theme via JS or CSS trick.
+   Since we don't want complex JS swapping, let's just make the header block part of the side-col visually via grid.
+   Not: cv-side-col/cv-main-col artık grid hücreleri; genişlikleri grid-template-columns belirler,
+   burada ayrıca width vermek (eski flex düzeninden kalma) hücre genişliğinin yüzdesi olarak
+   yanlış hesaplanıp kutuları daraltıyordu (Kreatif temada içerik beyaz zemine taşan görünüm). */
 .theme-creative.cv-document {
   display: grid;
   grid-template-columns: 35% 65%;
@@ -1037,6 +1043,15 @@ input:focus, textarea:focus {
 }
 .seo-faq p {
   margin-bottom: 0.5rem;
+}
+.seo-signature {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border-color);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: right;
 }
 
 /* MOBİL DÜZENLEYİCİ AÇMA DÜĞMESİ */

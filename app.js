@@ -643,35 +643,40 @@ const app = {
     const langArr = (this.data.languages || '').split('\n').map(s => s.trim()).filter(Boolean);
     langEl.innerHTML = langArr.map(s => `<li>${escapeHtml(s)}</li>`).join('');
 
-    // Görünürlük + sıralama uygulaması
+    // Görünürlük + sıralama uygulaması.
+    // Sıralama, flexbox `order` yerine gerçek DOM taşımasıyla yapılır: yazdırma/PDF
+    // çıktısında flex konteynerlerin sayfa sonlarında bütün bir blok halinde bir
+    // sonraki sayfaya atlaması (ör. Akademik temada boş ilk sayfa) bilinen bir
+    // Chromium baskı hatasıdır. Düz blok düzeninde bu sorun oluşmaz.
     const hidden = this.data.layout.hidden || {};
     const emptyByDefault = {
       summary: !hasSummary && (p.name || p.surname),
       skills: skillArr.length === 0,
       languages: langArr.length === 0
     };
-    this.data.layout.mainOrder.forEach((key, i) => {
+    const mainContainer = document.querySelector('.cv-main-col');
+    this.data.layout.mainOrder.forEach((key) => {
       const el = document.getElementById(`section-${key}`);
       if (!el) return;
-      el.style.order = i;
       el.style.display = hidden[key] || emptyByDefault[key] ? 'none' : '';
+      if (mainContainer) mainContainer.appendChild(el);
     });
-    this.data.layout.sideOrder.forEach((key, i) => {
+    const sideContainer = document.querySelector('.cv-side-col');
+    this.data.layout.sideOrder.forEach((key) => {
       const el = document.getElementById(`section-${key}`);
       if (!el) return;
-      el.style.order = i;
       el.style.display = hidden[key] || emptyByDefault[key] ? 'none' : '';
+      if (sideContainer) sideContainer.appendChild(el);
     });
 
     // Özel bölümler
     document.querySelectorAll('.cv-section-custom').forEach(el => el.remove());
-    this.data.customSections.forEach((s, i) => {
+    this.data.customSections.forEach((s) => {
       const container = document.querySelector(s.column === 'side' ? '.cv-side-col' : '.cv-main-col');
       if (!container) return;
       const lines = (s.content || '').split('\n').map(l => l.trim()).filter(Boolean);
       const section = document.createElement('section');
       section.className = 'cv-section cv-section-custom';
-      section.style.order = 100 + i;
       section.innerHTML = `
         <h3 class="cv-section-title">${escapeHtml(s.title)}</h3>
         <div class="cv-section-content">

@@ -1,0 +1,1099 @@
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --bg-color: #f3f4f6;
+  --panel-bg: rgba(255, 255, 255, 0.85);
+  --border-color: #e5e7eb;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* APP SHELL: uygulama ilk ekranda tam yüksekliği kaplar, SEO içeriği altında normal akışta kaydırılır */
+.app-shell {
+  height: 100vh;
+}
+
+/* APP LAYOUT */
+.app-layout {
+  display: flex;
+  height: 100%;
+  width: 100vw;
+}
+
+/* LEFT PANEL: EDITOR */
+.editor-panel {
+  width: 400px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+  z-index: 10;
+}
+
+.editor-header {
+  padding: 1.5rem;
+  background: white;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.editor-header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #4f46e5, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.editor-header p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+
+.editor-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-secondary {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-color);
+  background: white;
+  color: var(--text-main);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: var(--transition);
+}
+.btn-secondary:hover {
+  background: #f3f4f6;
+  border-color: var(--primary);
+}
+.btn-file-label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+
+/* THEME SELECTOR */
+.theme-selector {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.theme-selector h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.theme-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.theme-btn {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  background: white;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+.theme-btn:hover {
+  background: #f9fafb;
+}
+.theme-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.accent-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.accent-picker label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0;
+}
+.accent-picker input[type="color"] {
+  width: 36px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.accent-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* FOTOĞRAF YÜKLEYİCİ */
+.photo-uploader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.photo-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f3f4f6;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-placeholder {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0 4px;
+}
+.photo-uploader-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+
+/* BÖLÜM DÜZENİ PANELİ */
+.layout-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+#layout-panel h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin: 1rem 0 0.5rem;
+}
+#layout-panel h4:first-of-type {
+  margin-top: 0;
+}
+.layout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+  background: #fafafa;
+  font-size: 0.85rem;
+}
+.layout-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0;
+  cursor: pointer;
+}
+.layout-check input {
+  width: auto;
+}
+.layout-arrows {
+  display: flex;
+  gap: 0.25rem;
+}
+.layout-arrows button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border-color);
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.layout-arrows button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.layout-row-custom {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background: #fafafa;
+}
+.layout-row-custom .layout-row {
+  border: none;
+  background: none;
+  padding: 0 0 0.4rem;
+  margin-bottom: 0;
+}
+.layout-custom-title em {
+  color: var(--text-muted);
+  font-style: normal;
+  font-size: 0.75rem;
+}
+.custom-section-adder {
+  border-top: 1px dashed var(--border-color);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+/* ACCORDION */
+.accordion-container {
+  padding: 1rem;
+}
+.accordion-item {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.accordion-header {
+  padding: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f9fafb;
+  user-select: none;
+  transition: background 0.2s;
+}
+.accordion-header:hover {
+  background: #f3f4f6;
+}
+.accordion-body {
+  padding: 1rem;
+  display: none;
+  border-top: 1px solid var(--border-color);
+}
+.accordion-item.open .accordion-body {
+  display: block;
+}
+
+/* FORMS */
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+.form-row .form-group {
+  flex: 1;
+}
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--text-main);
+}
+input, textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+.btn-add {
+  width: 100%;
+  padding: 0.6rem;
+  background: #e0e7ff;
+  color: var(--primary);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s;
+}
+.btn-add:hover {
+  background: #c7d2fe;
+}
+.btn-remove {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: right;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.btn-remove:hover {
+  text-decoration: underline;
+}
+
+/* DYNAMIC LISTS */
+.dynamic-item {
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  background: #fafafa;
+}
+
+/* RIGHT PANEL: PREVIEW */
+.preview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #e5e7eb;
+  overflow-y: auto;
+  align-items: center;
+  padding: 2rem;
+}
+
+.preview-toolbar {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.btn-download {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* CV DOCUMENT BASE (A4) */
+.cv-document {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  padding: 20mm;
+  position: relative;
+  overflow: hidden;
+  --cv-accent: #3b82f6;
+}
+
+/* Bölümlerin JS ile "order" özelliğiyle yeniden sıralanabilmesi için */
+.cv-main-col, .cv-side-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-empty-hint {
+  color: #999;
+  font-style: italic;
+}
+
+.cv-item, .cv-section {
+  break-inside: avoid;
+}
+
+.cv-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #e5e7eb;
+}
+.cv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.theme-modern .cv-header,
+.theme-creative .cv-header {
+  gap: 1.5rem;
+}
+.theme-classic .cv-photo,
+.theme-minimal .cv-photo,
+.theme-academic .cv-photo {
+  margin: 0 auto 1rem;
+}
+
+
+/* ========================================================
+   THEME 1: MODERN (Default)
+   ======================================================== */
+.theme-modern {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+}
+.theme-modern .cv-header {
+  border-bottom: 3px solid var(--cv-accent);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+.theme-modern .cv-name-box h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+.theme-modern .cv-job-title {
+  font-size: 1.25rem;
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+.theme-modern .cv-contact-info {
+  text-align: right;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-left: auto;
+}
+.theme-modern .cv-contact-item {
+  margin-bottom: 0.25rem;
+}
+.theme-modern .cv-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+.theme-modern .cv-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111827;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+.theme-modern .cv-section {
+  margin-bottom: 2rem;
+}
+.theme-modern .cv-list {
+  list-style: none;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+.theme-modern .cv-list li {
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+  position: relative;
+}
+.theme-modern .cv-list li::before {
+  content: '•';
+  color: var(--cv-accent);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+.theme-modern .cv-item {
+  margin-bottom: 1.5rem;
+}
+.theme-modern .cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+.theme-modern .cv-item-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+.theme-modern .cv-item-date {
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+.theme-modern .cv-item-subtitle {
+  font-size: 0.95rem;
+  color: var(--cv-accent);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.theme-modern .cv-item-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+.theme-modern #render-summary {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+
+/* ========================================================
+   THEME 2: CLASSIC (Merriweather)
+   ======================================================== */
+.theme-classic {
+  font-family: 'Merriweather', serif;
+  color: #222;
+}
+.theme-classic .cv-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 1.5rem;
+}
+.theme-classic .cv-name-box h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+.theme-classic .cv-job-title {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 1rem;
+}
+.theme-classic .cv-contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: #444;
+}
+.theme-classic .cv-body {
+  display: block;
+}
+.theme-classic .cv-side-col {
+  margin-top: 2rem;
+}
+.theme-classic .cv-section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000;
+  border-bottom: 1px solid #000;
+  padding-bottom: 0.3rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.theme-classic .cv-section {
+  margin-bottom: 1.5rem;
+}
+.theme-classic .cv-item-header {
+  display: flex;
+  justify-content: space-between;
+}
+.theme-classic .cv-item-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.theme-classic .cv-item-subtitle {
+  font-style: italic;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+.theme-classic .cv-item-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.theme-classic .cv-list {
+  list-style: square;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+
+/* ========================================================
+   THEME 3: MINIMAL
+   ======================================================== */
+.theme-minimal {
+  font-family: 'Inter', sans-serif;
+  color: #000;
+}
+.theme-minimal .cv-header {
+  margin-bottom: 3rem;
+}
+.theme-minimal .cv-name-box h1 {
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: -2px;
+  margin-bottom: 0.5rem;
+}
+.theme-minimal .cv-job-title {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+}
+.theme-minimal .cv-contact-info {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.8rem;
+  color: #888;
+}
+.theme-minimal .cv-body {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+}
+.theme-minimal .cv-side-col {
+  order: -1;
+}
+.theme-minimal .cv-section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #999;
+  margin-bottom: 1rem;
+}
+.theme-minimal .cv-section {
+  margin-bottom: 2.5rem;
+}
+.theme-minimal .cv-item {
+  margin-bottom: 2rem;
+}
+.theme-minimal .cv-item-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.theme-minimal .cv-item-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+.theme-minimal .cv-item-date {
+  font-size: 0.8rem;
+  color: #aaa;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.theme-minimal .cv-item-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #444;
+}
+.theme-minimal .cv-list {
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+
+/* ========================================================
+   THEME 4: CREATIVE (Outfit Font)
+   ======================================================== */
+.theme-creative {
+  font-family: 'Outfit', sans-serif;
+  padding: 0; /* Remove default padding to allow edge-to-edge columns */
+  display: flex;
+  background: white;
+}
+.theme-creative .cv-header {
+  display: none; /* Moved into sidebar */
+}
+.theme-creative .cv-body {
+  display: flex;
+  width: 100%;
+}
+.theme-creative .cv-side-col {
+  width: 35%;
+  background: #111827;
+  color: white;
+  padding: 40px 30px;
+}
+.theme-creative .cv-main-col {
+  width: 65%;
+  padding: 40px;
+  background: #fdfdfd;
+}
+/* We need to inject the header info into the side col for creative theme via JS or CSS trick. 
+   Since we don't want complex JS swapping, let's just make the header block part of the side-col visually via grid */
+.theme-creative.cv-document {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  padding: 0;
+}
+.theme-creative .cv-header {
+  display: block;
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  background: #111827;
+  color: white;
+  padding: 40px 30px 0 30px;
+}
+.theme-creative .cv-body {
+  display: contents; /* Allows children to participate in the grid */
+}
+.theme-creative .cv-side-col {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  padding: 20px 30px 40px 30px;
+}
+.theme-creative .cv-main-col {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  padding: 40px;
+}
+.theme-creative .cv-name-box h1 {
+  font-size: 2.2rem;
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+.theme-creative .cv-job-title {
+  color: #f43f5e;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+.theme-creative .cv-contact-info {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+.theme-creative .cv-contact-item {
+  margin-bottom: 0.75rem;
+}
+.theme-creative .cv-section-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.theme-creative .cv-side-col .cv-section-title {
+  color: #fff;
+  border-bottom: 1px solid #374151;
+  padding-bottom: 0.5rem;
+}
+.theme-creative .cv-item-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.theme-creative .cv-item-subtitle {
+  color: #f43f5e;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.theme-creative .cv-item-date {
+  font-size: 0.85rem;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+.theme-creative .cv-item-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+.theme-creative .cv-item {
+  margin-bottom: 2rem;
+}
+.theme-creative .cv-list {
+  list-style: none;
+  color: #d1d5db;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+
+/* ========================================================
+   THEME 5: ACADEMIC (Times / Structured)
+   ======================================================== */
+.theme-academic {
+  font-family: 'Times New Roman', Times, serif;
+  color: #000;
+  line-height: 1.5;
+}
+.theme-academic .cv-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.theme-academic .cv-name-box h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.2rem;
+}
+.theme-academic .cv-job-title {
+  font-size: 1.1rem;
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+}
+.theme-academic .cv-contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+.theme-academic .cv-contact-item::after {
+  content: '|';
+  margin-left: 1rem;
+  color: #999;
+}
+.theme-academic .cv-contact-item:last-child::after {
+  display: none;
+}
+.theme-academic .cv-body {
+  display: block;
+}
+.theme-academic .cv-section-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-bottom: 2px solid #000;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.theme-academic .cv-section {
+  margin-bottom: 1.5rem;
+}
+.theme-academic .cv-item {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+.theme-academic .cv-item-header {
+  flex: 0 0 120px;
+  display: block;
+}
+.theme-academic .cv-item-date {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.theme-academic .cv-item-title {
+  font-weight: bold;
+  font-size: 1rem;
+  display: inline;
+}
+.theme-academic .cv-item-subtitle {
+  font-style: italic;
+  display: inline;
+  margin-left: 0.5rem;
+}
+.theme-academic .cv-item-desc {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+.theme-academic .cv-side-col {
+  margin-top: 2rem;
+}
+.theme-academic .cv-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+}
+
+
+/* ========================================================
+   PRINT STYLES
+   ======================================================== */
+@media print {
+  @page {
+    size: A4;
+    /* Her sayfada tekrarlanan 2 cm kenar boşluğu: tek seferlik iç dolgu yerine
+       @page margin kullanılır, böylece çok sayfalı CV'lerde her sayfa aynı
+       boşluğu alır (aksi halde yalnızca ilk/son sayfa boşluk alır). */
+    margin: 20mm;
+  }
+  html, body {
+    background: white;
+  }
+  .no-print, .editor-panel, .preview-toolbar, .mobile-toggle-btn {
+    display: none !important;
+  }
+  .app-shell {
+    height: auto;
+  }
+  .app-layout {
+    display: block;
+    height: auto;
+  }
+  .preview-panel {
+    width: auto;
+    padding: 0;
+    background: white;
+    overflow: visible;
+  }
+  .cv-document {
+    /* @page margin zaten 2 cm boşluk sağladığı için burada tekrar padding
+       eklemiyoruz; genişlik/yükseklik de yazdırılabilir alana göre otomatik. */
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    box-shadow: none;
+    margin: 0;
+  }
+  .theme-creative.cv-document {
+    padding: 0;
+  }
+  /* Chrome/Safari varsayılan olarak yazdırırken arka plan renklerini basmaz;
+     bu olmadan Kreatif temanın koyu kenar çubuğu ve vurgu renkleri kaybolur. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
+
+/* ========================================================
+   SEO / TANITIM İÇERİĞİ (uygulamanın altında, normal akışta)
+   ======================================================== */
+.seo-content {
+  background: white;
+  border-top: 1px solid var(--border-color);
+  padding: 3rem 1.5rem;
+}
+.seo-content-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--text-main);
+}
+.seo-content h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 2rem 0 0.75rem;
+}
+.seo-content h2:first-child {
+  margin-top: 0;
+}
+.seo-content h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.35rem;
+}
+.seo-content p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.seo-template-list {
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.seo-faq p {
+  margin-bottom: 0.5rem;
+}
+
+/* MOBİL DÜZENLEYİCİ AÇMA DÜĞMESİ */
+.mobile-toggle-btn {
+  display: none;
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+  cursor: pointer;
+}
+
+/* ========================================================
+   MOBİL / DAR EKRAN DÜZENİ
+   `screen` ile sınırlı: A4 sayfa genişliği (~794px) bu eşiğin altında kaldığı
+   için `screen` olmadan yazdırma/PDF çıktısında da devreye girip düzeni
+   bozuyordu (ör. Modern temada boş ilk sayfa).
+   ======================================================== */
+@media screen and (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .editor-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 88vw;
+    max-width: 360px;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 40;
+  }
+  .editor-panel.mobile-open {
+    transform: translateX(0);
+    box-shadow: 8px 0 24px rgba(0,0,0,0.25);
+  }
+  .preview-panel {
+    width: 100vw;
+    padding: 1rem 0.5rem 5rem;
+  }
+  .cv-document {
+    width: 100%;
+    max-width: 210mm;
+    min-height: auto;
+    padding: 8mm;
+  }
+  .mobile-toggle-btn {
+    display: block;
+  }
+}

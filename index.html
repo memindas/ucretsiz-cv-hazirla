@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ücretsiz CV Hazırla | 5 Şablonla Anında Özgeçmiş Oluştur | LokumLabs</title>
-  <meta name="description" content="Ücretsiz, modern ve şık bir özgeçmiş (CV) oluşturucu. 5 farklı tema seçeneği ile CV'nizi anında oluşturup PDF olarak indirin. Kayıt gerektirmez, verileriniz yalnızca tarayıcınızda saklanır.">
+  <meta name="description" content="Kayıt olmadan, ücretsiz CV hazırlayın: 5 şablon, Türkçe veya İngilizce CV, mesleğe göre örnekler. PDF olarak kaydedin, verileriniz tarayıcınızda kalsın.">
   <link rel="canonical" href="https://lokumlabs.com.tr/ucretsizCVhazirla/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ffffff">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
@@ -13,27 +15,35 @@
   <meta property="og:title" content="Ücretsiz CV Hazırla | 5 Şablonla Anında Özgeçmiş Oluştur">
   <meta property="og:description" content="Kayıt olmadan, ücretsiz ve hızlıca profesyonel özgeçmiş hazırlayın. 5 tema, PDF indirme, verileriniz yalnızca sizin tarayıcınızda kalır.">
   <meta property="og:url" content="https://lokumlabs.com.tr/ucretsizCVhazirla/">
-  <meta property="og:image" content="https://lokumlabs.com.tr/ucretsizCVhazirla/logo.png">
+  <meta property="og:image" content="https://lokumlabs.com.tr/ucretsizCVhazirla/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LokumLabs ücretsiz CV hazırlama aracı ve örnek CV şablonları">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ücretsiz CV Hazırla | LokumLabs">
   <meta name="twitter:description" content="5 şablonla ücretsiz, kayıtsız özgeçmiş oluşturucu. Anında PDF indirin.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
+  <!-- .htaccess CSS/JS dosyalarını 1 gün önbellekte tutar; dosyalar değişince v değerini artırın. -->
+  <link rel="stylesheet" href="style.css?v=20261223">
+  <script src="examples.js?v=20261223" defer></script>
+  <script src="app.js?v=20261223" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     "name": "Ücretsiz CV Hazırla",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
+    "inLanguage": "tr",
     "url": "https://lokumlabs.com.tr/ucretsizCVhazirla/",
+    "image": "https://lokumlabs.com.tr/ucretsizCVhazirla/og-image.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
-    "publisher": { "@type": "Organization", "name": "LokumLabs" },
-    "description": "Ücretsiz, kayıt gerektirmeyen CV / özgeçmiş oluşturucu. 5 tema seçeneği, anında PDF indirme."
+    "publisher": { "@type": "Organization", "name": "LokumLabs", "url": "https://lokumlabs.com.tr/" },
+    "description": "Ücretsiz, kayıt gerektirmeyen CV / özgeçmiş oluşturucu. 5 şablon, Türkçe ve İngilizce CV, mesleğe göre örnekler, anında PDF indirme."
   }
   </script>
   <script type="application/ld+json">
@@ -49,271 +59,275 @@
       {
         "@type": "Question",
         "name": "CV bilgilerim nerede saklanıyor?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Girdiğiniz bilgiler yalnızca kendi tarayıcınızda (localStorage) saklanır ve sunucuya hiçbir zaman gönderilmez." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Girdiğiniz bilgiler yalnızca kendi tarayıcınızda saklanır ve sunucuya hiçbir zaman gönderilmez. Ortak bir bilgisayar kullanıyorsanız işiniz bitince \"Temizle\" düğmesiyle silebilirsiniz." }
       },
       {
         "@type": "Question",
-        "name": "Hangi CV şablonları mevcut?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Modern, Klasik, Minimal, Kreatif ve Akademik olmak üzere 5 farklı tema arasından seçim yapabilirsiniz." }
+        "name": "CV'mi PDF olarak nasıl kaydederim?",
+        "acceptedAnswer": { "@type": "Answer", "text": "\"PDF olarak indir\" düğmesine basın ve açılan yazdırma penceresinde hedef olarak \"PDF olarak kaydet\" seçeneğini işaretleyin." }
+      },
+      {
+        "@type": "Question",
+        "name": "Verilerimi yedekleyebilir miyim?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet, \"Yedeği indir\" düğmesiyle CV verinizi dosya olarak indirip \"Yedeği yükle\" ile istediğiniz zaman geri yükleyebilirsiniz." }
+      },
+      {
+        "@type": "Question",
+        "name": "İngilizce CV hazırlayabilir miyim?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. \"CV dili\" ayarını İngilizce yaptığınızda bölüm başlıkları İngilizce basılır. Yazdığınız metinler otomatik çevrilmez; İngilizce örneklerden birini yükleyip üzerinden gidebilirsiniz." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hazırladığım CV işe alım yazılımlarında (ATS) okunur mu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "PDF'teki yazılar resim değil, seçilebilir metindir; bu yüzden yazılımlar okuyabilir. En güvenli seçim tek sütunlu Klasik şablondur. Her şirketin yazılımı farklı olduğu için hiçbir araç kesin garanti veremez." }
       }
     ]
   }
   </script>
 </head>
-<body>
-  <h1 class="visually-hidden">Ücretsiz CV Oluştur — 5 Şablonla Anında Özgeçmiş Hazırla ve PDF İndir</h1>
+<body data-view="edit">
 
-  <div class="app-shell">
   <div class="app-layout">
     <!-- SOL PANEL (EDİTÖR) -->
-    <aside class="editor-panel no-print" id="editor-panel">
-      <div class="editor-header">
-        <a href="https://lokumlabs.com.tr/" class="brand-logo-link" aria-label="LokumLabs anasayfasına git">
-          <img src="logo.png" alt="LokumLabs" class="brand-logo">
+    <div class="editor-panel" id="editor-panel">
+      <header class="editor-header">
+        <a href="https://lokumlabs.com.tr/" class="brand-link" aria-label="LokumLabs ana sayfası">
+          <img src="logo.png" alt="LokumLabs" width="130" height="26">
         </a>
-        <h2>CV Stüdyosu</h2>
-        <p>Bilgilerinizi doldurun, temanızı seçin ve anında indirin. Tamamen ücretsiz!</p>
-        <div class="editor-header-actions">
-          <button class="btn-secondary" type="button" onclick="app.fillSample()">Örnek Verilerle Doldur</button>
-          <button class="btn-secondary" type="button" onclick="app.exportJSON()">Yedeği İndir (JSON)</button>
-          <label class="btn-secondary btn-file-label">
-            Yedeği Yükle
-            <input type="file" accept="application/json" class="visually-hidden" onchange="app.importJSON(this)">
-          </label>
+        <h1>Ücretsiz CV Hazırla</h1>
+        <p>Bilgilerinizi girin, şablonunuzu seçin, PDF olarak indirin. Kayıt yok, ücret yok.</p>
+        <div class="editor-actions">
+          <button class="btn" type="button" data-action="open-examples">Örnek CV'ler</button>
+          <button class="btn" type="button" data-action="clear">Temizle</button>
+          <button class="btn" type="button" data-action="export">Yedeği indir</button>
+          <label class="btn">Yedeği yükle<input type="file" id="import-file" accept=".json,application/json" class="visually-hidden"></label>
         </div>
-      </div>
+      </header>
 
-      <div class="theme-selector">
-        <h3>Tema Seçimi</h3>
-        <div class="theme-buttons">
-          <button class="theme-btn active" data-theme="theme-modern">Modern</button>
-          <button class="theme-btn" data-theme="theme-classic">Klasik</button>
-          <button class="theme-btn" data-theme="theme-minimal">Minimal</button>
-          <button class="theme-btn" data-theme="theme-creative">Kreatif</button>
-          <button class="theme-btn" data-theme="theme-academic">Akademik</button>
+      <section class="style-panel" aria-label="Şablon, dil ve görünüm">
+        <h2 id="theme-label">Şablon</h2>
+        <div class="theme-grid" role="group" aria-labelledby="theme-label">
+          <button type="button" class="theme-card" data-action="theme" data-value="theme-modern" aria-pressed="true">
+            <svg viewBox="0 0 42 59" aria-hidden="true"><path fill="#1f2937" d="M5 6h16v4H5z"/><path fill="#2563eb" d="M5 12h10v1.5H5zM5 17h32v1H5z"/><path fill="#c3c7d1" d="M29 7h8v1h-8zM29 10h8v1h-8zM5 25h19v1H5zM5 28h17v1H5zM5 37h19v1H5zM5 40h15v1H5zM5 49h19v1H5zM28 25h9v1h-9zM28 28h7v1h-7zM28 31h8v1h-8zM28 40h9v1h-9z"/><path fill="#1f2937" d="M5 21.5h8V23H5zM5 33.5h10V35H5zM5 45.5h8V47H5zM28 21.5h7V23h-7zM28 36.5h7V38h-7z"/></svg>
+            Modern
+          </button>
+          <button type="button" class="theme-card" data-action="theme" data-value="theme-classic" aria-pressed="false">
+            <svg viewBox="0 0 42 59" aria-hidden="true"><path fill="#222" d="M10 6h22v4H10zM5 23.5h32v.6H5zM5 36.5h32v.6H5zM5 49h32v.6H5zM5 20.5h11V22H5zM5 33.5h9V35H5zM5 46h12v1.5H5z"/><path fill="#c3c7d1" d="M15 12h12v1.5H15zM8 16h26v.8H8zM5 26h32v1H5zM5 29h27v1H5zM5 39h32v1H5zM5 42h22v1H5zM5 52h30v1H5z"/></svg>
+            Klasik
+            <span class="theme-tag">ATS</span>
+          </button>
+          <button type="button" class="theme-card" data-action="theme" data-value="theme-minimal" aria-pressed="false">
+            <svg viewBox="0 0 42 59" aria-hidden="true"><path fill="#333" d="M5 7h18v2H5z"/><path fill="#9aa0ad" d="M5 12h12v1H5zM5 23h7v1H5zM18 23h7v1h-7zM18 38h9v1h-9zM5 38h8v1H5z"/><path fill="#d3d6de" d="M5 27h8v1H5zM5 30h6v1H5zM5 42h7v1H5zM18 27h19v1H18zM18 30h17v1H18zM18 33h12v1H18zM18 42h19v1H18zM18 45h15v1H18z"/></svg>
+            Minimal
+          </button>
+          <button type="button" class="theme-card" data-action="theme" data-value="theme-creative" aria-pressed="false">
+            <svg viewBox="0 0 42 59" aria-hidden="true"><path fill="#111827" d="M0 0h15v59H0z"/><path fill="#fff" d="M3 7h9v2.5H3zM3 11h6v2.5H3z"/><path fill="#e11d48" d="M3 16h7v1H3zM19 13h8v1h-8zM19 31h8v1h-8z"/><path fill="#6b7280" d="M3 21h9v.8H3zM3 24h7v.8H3zM3 34h8v.8H3zM3 37h9v.8H3zM3 40h6v.8H3z"/><path fill="#1f2937" d="M19 7h11v2H19zM19 26h11v2H19z"/><path fill="#c3c7d1" d="M19 17h19v1H19zM19 20h15v1H19zM19 35h19v1H19zM19 38h17v1H19zM19 41h10v1H19z"/></svg>
+            Kreatif
+          </button>
+          <button type="button" class="theme-card" data-action="theme" data-value="theme-academic" aria-pressed="false">
+            <svg viewBox="0 0 42 59" aria-hidden="true"><path fill="#000" d="M13 6h16v2.5H13zM5 18h10v1.3H5zM5 20.5h32v1H5zM5 36h12v1.3H5zM5 38.5h32v1H5zM14 24.5h13V26H14zM14 42.5h11V44H14z"/><path fill="#b4b8c2" d="M9 12h24v.8H9zM5 24.5h6v1H5zM5 42.5h6v1H5zM14 28h23v1H14zM14 31h18v1H14zM14 46h20v1H14zM14 49h16v1H14z"/></svg>
+            Akademik
+          </button>
         </div>
-        <div class="accent-picker">
-          <label for="cv-accent">Vurgu Rengi</label>
-          <input type="color" id="cv-accent" value="#3b82f6" oninput="app.updateAccent(this.value)">
-          <span class="accent-hint">Modern temasında etkilidir</span>
-        </div>
-      </div>
+        <p class="theme-note" id="theme-note" aria-live="polite"></p>
 
-      <div class="accordion-container">
-        <!-- Bölüm Düzeni -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Bölüm Düzeni ve Görünürlük</div>
-          <div class="accordion-body">
-            <div id="layout-panel"></div>
+        <div class="style-row">
+          <h2 id="lang-label">CV dili</h2>
+          <div class="segmented" role="group" aria-labelledby="lang-label">
+            <button type="button" data-action="lang" data-value="tr" aria-pressed="true">Türkçe</button>
+            <button type="button" data-action="lang" data-value="en" aria-pressed="false">İngilizce</button>
+          </div>
+        </div>
+        <p class="field-hint" id="lang-hint" hidden>Bölüm başlıkları İngilizce basılır. Yazdıklarınız çevrilmez; metinleri İngilizce girin (örneğin "Devam" yerine "Present").</p>
+
+        <div class="style-row">
+          <h2 id="accent-label">Vurgu rengi</h2>
+          <div class="swatches" role="group" aria-labelledby="accent-label">
+            <button type="button" class="swatch swatch-default" data-action="accent" data-value="" aria-pressed="true" title="Şablonun kendi rengi">Oto</button>
+            <button type="button" class="swatch" data-action="accent" data-value="#000080" aria-pressed="false" aria-label="Lacivert" title="Lacivert" style="background:#000080"></button>
+            <button type="button" class="swatch" data-action="accent" data-value="#0f766e" aria-pressed="false" aria-label="Petrol yeşili" title="Petrol yeşili" style="background:#0f766e"></button>
+            <button type="button" class="swatch" data-action="accent" data-value="#9a3412" aria-pressed="false" aria-label="Kiremit" title="Kiremit" style="background:#9a3412"></button>
+            <button type="button" class="swatch" data-action="accent" data-value="#7e22ce" aria-pressed="false" aria-label="Mor" title="Mor" style="background:#7e22ce"></button>
+            <input type="color" id="cv-accent" value="#2563eb" aria-label="Özel renk seç" title="Özel renk seç">
           </div>
         </div>
 
-        <!-- Kişisel Bilgiler -->
-        <div class="accordion-item open">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Kişisel Bilgiler</div>
-          <div class="accordion-body">
-            <div class="form-group">
-              <label>Fotoğraf (opsiyonel)</label>
-              <div class="photo-uploader">
-                <div id="photo-input-preview" class="photo-preview"><span class="photo-placeholder">Fotoğraf yok</span></div>
-                <div class="photo-uploader-actions">
-                  <label class="btn-secondary btn-file-label">
-                    Fotoğraf Seç
-                    <input type="file" accept="image/*" class="visually-hidden" onchange="app.handlePhoto(this)">
-                  </label>
-                  <button id="photo-remove-btn" class="btn-remove" type="button" style="display:none" onclick="app.removePhoto()">Kaldır</button>
-                </div>
+        <div class="style-row">
+          <h2 id="size-label">Yazı boyutu</h2>
+          <div class="segmented" role="group" aria-labelledby="size-label">
+            <button type="button" data-action="size" data-value="small" aria-pressed="false">Küçük</button>
+            <button type="button" data-action="size" data-value="normal" aria-pressed="true">Normal</button>
+            <button type="button" data-action="size" data-value="large" aria-pressed="false">Büyük</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-sections">
+        <details open>
+          <summary>Kişisel Bilgiler</summary>
+          <div class="details-body">
+            <div class="photo-uploader">
+              <div class="photo-preview">
+                <span id="photo-empty">Fotoğraf yok</span>
+                <img id="photo-thumb" alt="Yüklenen fotoğraf" hidden>
               </div>
+              <label class="btn">Fotoğraf seç<input type="file" id="photo-file" accept="image/*" class="visually-hidden"></label>
+              <button id="photo-remove" class="btn-remove" type="button" data-action="remove-photo" hidden>Kaldır</button>
             </div>
             <div class="form-row">
-              <div class="form-group"><label>Ad</label><input type="text" id="cv-name" placeholder="Örn: Ayşe" oninput="app.update()"></div>
-              <div class="form-group"><label>Soyad</label><input type="text" id="cv-surname" placeholder="Örn: Yılmaz" oninput="app.update()"></div>
+              <div class="form-group"><label for="cv-name">Ad</label><input type="text" id="cv-name" data-personal="name" placeholder="Örn: Ayşe" autocomplete="given-name"></div>
+              <div class="form-group"><label for="cv-surname">Soyad</label><input type="text" id="cv-surname" data-personal="surname" placeholder="Örn: Yılmaz" autocomplete="family-name"></div>
             </div>
-            <div class="form-group"><label>Ünvan / Meslek</label><input type="text" id="cv-title" placeholder="Yazılım Mühendisi" oninput="app.update()"></div>
-            <div class="form-group"><label>E-posta</label><input type="email" id="cv-email" placeholder="ornek@mail.com" oninput="app.update()"></div>
-            <div class="form-group"><label>Telefon</label><input type="tel" id="cv-phone" placeholder="0555 123 4567" oninput="app.update()"></div>
-            <div class="form-group"><label>LinkedIn / Web Sitesi</label><input type="text" id="cv-linkedin" placeholder="linkedin.com/in/ayseyilmaz" oninput="app.update()"></div>
-            <div class="form-group"><label>Adres / Şehir</label><input type="text" id="cv-location" placeholder="İstanbul, Türkiye" oninput="app.update()"></div>
-          </div>
-        </div>
-
-        <!-- Profil Özeti -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Profil Özeti</div>
-          <div class="accordion-body">
+            <div class="form-group"><label for="cv-title">Ünvan / Meslek</label><input type="text" id="cv-title" data-personal="title" placeholder="Örn: Yazılım Mühendisi" autocomplete="organization-title"></div>
             <div class="form-group">
-              <label>Kariyer hedeflerinizi ve deneyiminizi özetleyin</label>
-              <textarea id="cv-summary" rows="4" placeholder="5 yıllık web geliştirme deneyimi olan yaratıcı mühendis..." oninput="app.update()"></textarea>
+              <label for="cv-email">E-posta</label>
+              <input type="email" id="cv-email" data-personal="email" placeholder="ornek@mail.com" autocomplete="email" aria-describedby="cv-email-error">
+              <small class="field-error" id="cv-email-error" role="status"></small>
             </div>
-          </div>
-        </div>
-
-        <!-- İş Deneyimi -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">İş Deneyimi</div>
-          <div class="accordion-body">
-            <div id="exp-list" class="dynamic-list"></div>
-            <button class="btn-add" onclick="app.addExperience()">+ Deneyim Ekle</button>
-          </div>
-        </div>
-
-        <!-- Eğitim -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Eğitim</div>
-          <div class="accordion-body">
-            <div id="edu-list" class="dynamic-list"></div>
-            <button class="btn-add" onclick="app.addEducation()">+ Eğitim Ekle</button>
-          </div>
-        </div>
-
-        <!-- Projeler -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Projeler</div>
-          <div class="accordion-body">
-            <div id="proj-list" class="dynamic-list"></div>
-            <button class="btn-add" onclick="app.addProject()">+ Proje Ekle</button>
-          </div>
-        </div>
-
-        <!-- Sertifikalar -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Sertifikalar</div>
-          <div class="accordion-body">
-            <div id="cert-list" class="dynamic-list"></div>
-            <button class="btn-add" onclick="app.addCertificate()">+ Sertifika Ekle</button>
-          </div>
-        </div>
-
-        <!-- Yetenekler -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Yetenekler</div>
-          <div class="accordion-body">
             <div class="form-group">
-              <label>Her satıra bir yetenek yazın</label>
-              <textarea id="cv-skills" rows="5" placeholder="JavaScript&#10;React&#10;Proje Yönetimi" oninput="app.update()"></textarea>
+              <label for="cv-phone">Telefon</label>
+              <input type="tel" id="cv-phone" data-personal="phone" placeholder="05xx xxx xx xx" autocomplete="tel" aria-describedby="cv-phone-error">
+              <small class="field-error" id="cv-phone-error" role="status"></small>
             </div>
+            <div class="form-group"><label for="cv-location">Adres / Şehir</label><input type="text" id="cv-location" data-personal="location" placeholder="İstanbul, Türkiye"></div>
+            <div class="form-group"><label for="cv-linkedin">LinkedIn</label><input type="text" id="cv-linkedin" data-personal="linkedin" placeholder="linkedin.com/in/ayseyilmaz" inputmode="url" autocapitalize="off"></div>
+            <div class="form-group"><label for="cv-website">Web sitesi / Portfolyo</label><input type="text" id="cv-website" data-personal="website" placeholder="ayseyilmaz.com" inputmode="url" autocapitalize="off"></div>
           </div>
-        </div>
+        </details>
 
-        <!-- Diller -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Yabancı Diller</div>
-          <div class="accordion-body">
+        <details>
+          <summary>Profil Özeti</summary>
+          <div class="details-body">
             <div class="form-group">
-              <label>Her satıra bir dil (ve seviyesi) yazın</label>
-              <textarea id="cv-languages" rows="4" placeholder="İngilizce (İleri)&#10;Almanca (Başlangıç)" oninput="app.update()"></textarea>
+              <label for="cv-summary">Deneyiminizi ve hedefinizi özetleyin</label>
+              <textarea id="cv-summary" data-personal="summary" rows="5" placeholder="5 yıllık web geliştirme deneyimi olan yaratıcı mühendis..." aria-describedby="summary-count"></textarea>
+              <small class="field-hint" id="summary-count"></small>
             </div>
           </div>
-        </div>
+        </details>
 
-        <!-- Referanslar -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Referanslar</div>
-          <div class="accordion-body">
-            <div id="ref-list" class="dynamic-list"></div>
-            <button class="btn-add" onclick="app.addReference()">+ Referans Ekle</button>
+        <details>
+          <summary>İş Deneyimi <span class="badge" data-badge="experience"></span></summary>
+          <div class="details-body">
+            <div data-list="experience"></div>
+            <button class="btn-add" type="button" data-action="add-item" data-type="experience">+ Deneyim ekle</button>
           </div>
-        </div>
+        </details>
 
+        <details>
+          <summary>Eğitim <span class="badge" data-badge="education"></span></summary>
+          <div class="details-body">
+            <div data-list="education"></div>
+            <button class="btn-add" type="button" data-action="add-item" data-type="education">+ Eğitim ekle</button>
+          </div>
+        </details>
+
+        <details>
+          <summary>Yetenekler <span class="badge" data-badge="skills"></span></summary>
+          <div class="details-body">
+            <div class="form-group">
+              <label for="cv-skills">Her satıra bir yetenek yazın</label>
+              <textarea id="cv-skills" data-text="skills" rows="5" placeholder="JavaScript&#10;React&#10;Proje Yönetimi"></textarea>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Yabancı Diller <span class="badge" data-badge="languages"></span></summary>
+          <div class="details-body">
+            <div class="form-group">
+              <label for="cv-languages">Her satıra bir dil ve seviyesini yazın</label>
+              <textarea id="cv-languages" data-text="languages" rows="4" placeholder="İngilizce (İleri)&#10;Almanca (Başlangıç)"></textarea>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Projeler <span class="badge" data-badge="projects"></span></summary>
+          <div class="details-body">
+            <div data-list="projects"></div>
+            <button class="btn-add" type="button" data-action="add-item" data-type="projects">+ Proje ekle</button>
+          </div>
+        </details>
+
+        <details>
+          <summary>Sertifikalar <span class="badge" data-badge="certificates"></span></summary>
+          <div class="details-body">
+            <div data-list="certificates"></div>
+            <button class="btn-add" type="button" data-action="add-item" data-type="certificates">+ Sertifika ekle</button>
+          </div>
+        </details>
+
+        <details>
+          <summary>Referanslar <span class="badge" data-badge="references"></span></summary>
+          <div class="details-body">
+            <div data-list="references"></div>
+            <button class="btn-add" type="button" data-action="add-item" data-type="references">+ Referans ekle</button>
+          </div>
+        </details>
+
+        <details>
+          <summary>Özel Bölümler <span class="badge" data-badge="customSections"></span></summary>
+          <div class="details-body">
+            <p class="panel-hint">Yayınlar, ödüller, gönüllülük gibi kendi başlıklarınızı ekleyin.</p>
+            <div data-list="customSections"></div>
+            <button class="btn-add" type="button" data-action="add-item" data-type="customSections">+ Bölüm ekle</button>
+          </div>
+        </details>
+
+        <details>
+          <summary>Bölüm Sırası ve Görünürlük</summary>
+          <div class="details-body">
+            <p class="panel-hint">İşaretini kaldırdığınız bölüm CV'de görünmez, bilgileriniz silinmez.</p>
+            <div id="layout-panel"></div>
+          </div>
+        </details>
       </div>
-    </aside>
+    </div>
 
     <!-- SAĞ PANEL (ÖNİZLEME) -->
-    <main class="preview-panel">
-      <div class="preview-toolbar no-print">
-        <button class="btn-download" onclick="window.print()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          PDF Olarak İndir
-        </button>
+    <main class="preview-panel" aria-label="CV önizlemesi">
+      <div class="preview-toolbar">
+        <p class="preview-status"><span id="page-count"></span><span id="save-status"></span></p>
+        <button class="btn-primary" type="button" data-action="print">PDF olarak indir</button>
+        <p class="print-hint">Açılan pencerede hedef olarak <strong>PDF olarak kaydet</strong>'i seçin.</p>
       </div>
-
-      <div class="cv-document theme-modern" id="cv-preview">
-        <!-- Render edilecek CV -->
-        <div class="cv-header">
-          <div class="cv-photo" id="render-photo" style="display:none"></div>
-          <div class="cv-name-box">
-            <h1 class="cv-full-name"><span id="render-name">Ad</span> <span id="render-surname">Soyad</span></h1>
-            <h2 class="cv-job-title" id="render-title">Ünvan</h2>
-          </div>
-          <div class="cv-contact-info">
-            <div class="cv-contact-item"><span id="render-email">ornek@mail.com</span></div>
-            <div class="cv-contact-item"><span id="render-phone">0555 123 4567</span></div>
-            <div class="cv-contact-item"><span id="render-location">Şehir, Ülke</span></div>
-            <div class="cv-contact-item"><span id="render-linkedin">linkedin.com/in/</span></div>
-          </div>
-        </div>
-
-        <div class="cv-body">
-          <div class="cv-main-col">
-            <section class="cv-section" id="section-summary">
-              <h3 class="cv-section-title">Profil</h3>
-              <div class="cv-section-content" id="render-summary">
-                Kariyer özetiniz burada görünecek.
-              </div>
-            </section>
-
-            <section class="cv-section" id="section-experience">
-              <h3 class="cv-section-title">İş Deneyimi</h3>
-              <div class="cv-section-content" id="render-experience">
-                <!-- JavaScript ile doldurulacak -->
-              </div>
-            </section>
-
-            <section class="cv-section" id="section-education">
-              <h3 class="cv-section-title">Eğitim</h3>
-              <div class="cv-section-content" id="render-education">
-                <!-- JavaScript ile doldurulacak -->
-              </div>
-            </section>
-
-            <section class="cv-section" id="section-projects">
-              <h3 class="cv-section-title">Projeler</h3>
-              <div class="cv-section-content" id="render-projects">
-                <!-- JavaScript ile doldurulacak -->
-              </div>
-            </section>
-
-            <section class="cv-section" id="section-certificates">
-              <h3 class="cv-section-title">Sertifikalar</h3>
-              <div class="cv-section-content" id="render-certificates">
-                <!-- JavaScript ile doldurulacak -->
-              </div>
-            </section>
-          </div>
-
-          <div class="cv-side-col">
-            <section class="cv-section" id="section-skills">
-              <h3 class="cv-section-title">Yetenekler</h3>
-              <ul class="cv-list" id="render-skills">
-                <!-- JS -->
-              </ul>
-            </section>
-
-            <section class="cv-section" id="section-languages">
-              <h3 class="cv-section-title">Yabancı Diller</h3>
-              <ul class="cv-list" id="render-languages">
-                <!-- JS -->
-              </ul>
-            </section>
-
-            <section class="cv-section" id="section-references">
-              <h3 class="cv-section-title">Referanslar</h3>
-              <div class="cv-section-content" id="render-references">
-                <!-- JavaScript ile doldurulacak -->
-              </div>
-            </section>
-          </div>
-        </div>
+      <div id="preview-stage">
+        <div class="cv-document theme-modern" id="cv-preview"></div>
       </div>
     </main>
-    <button id="mobile-editor-toggle" class="no-print mobile-toggle-btn" type="button" aria-expanded="false" aria-controls="editor-panel">Bilgileri Düzenle</button>
-  </div>
   </div>
 
-  <section class="seo-content no-print">
+  <!-- MOBİL ALT ÇUBUK -->
+  <nav class="mobile-bar" aria-label="Görünüm">
+    <div class="segmented" role="group">
+      <button type="button" data-action="view" data-value="edit" aria-pressed="true">Düzenle</button>
+      <button type="button" data-action="view" data-value="preview" aria-pressed="false">Önizle</button>
+    </div>
+    <button class="btn-primary" type="button" data-action="print">PDF indir</button>
+  </nav>
+
+  <dialog class="examples-dialog" id="examples-dialog" aria-labelledby="examples-title">
+    <div class="examples-inner">
+      <div class="examples-head">
+        <h2 id="examples-title">Örnek CV seçin</h2>
+        <button type="button" class="btn" data-action="close-examples">Kapat</button>
+      </div>
+      <p>Örnek <strong id="examples-lang">Türkçe</strong> yüklenir. İçindeki kişi ve iş yerleri kurgudur, kendi bilgilerinizle değiştirin.</p>
+      <p class="examples-warning" id="examples-replace-note" hidden>Seçtiğiniz örnek, girdiğiniz bilgilerin yerine geçer. Saklamak istiyorsanız önce "Yedeği indir" ile kaydedin.</p>
+      <ul class="examples-list" id="examples-list"></ul>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo" data-action="undo" hidden>Geri al</button>
+  </div>
+
+  <section class="seo-content">
     <div class="seo-content-inner">
       <h2>Neden Ücretsiz CV Oluşturucu?</h2>
-      <p>LokumLabs'ın CV Stüdyosu, kayıt olmadan ve ödeme yapmadan profesyonel bir özgeçmiş hazırlamanızı sağlar. Bilgilerinizi girin, 5 şablondan birini seçin, tek tıkla PDF olarak indirin.</p>
+      <p>LokumLabs'ın ücretsiz CV aracı, kayıt olmadan ve ödeme yapmadan profesyonel bir özgeçmiş hazırlamanızı sağlar. Bilgilerinizi girin, 5 şablondan birini seçin, PDF olarak indirin.</p>
 
       <h2>Bu Aracı Neden Yaptık?</h2>
       <p>Çevremizdeki pek çok arkadaşımız CV hazırlarken bizden yardım istedi. Bu süreçte, görünüşte ücretsiz olduğunu iddia eden ama saatlerce bilgi girdikten sonra tam indirme anında karşınıza ücret çıkaran, ya da "tek seferlik" dediği ödemeyi arka planda tekrar tekrar tahsil eden pek çok araçla karşılaştık.</p>
@@ -322,27 +336,43 @@
 
       <h2>Şablonlar</h2>
       <ul class="seo-template-list">
-        <li><strong>Modern:</strong> Renkli vurgularla düzenli, iki sütunlu klasik profesyonel görünüm.</li>
-        <li><strong>Klasik:</strong> Merriweather serif fontuyla geleneksel ve resmi bir CV formatı.</li>
+        <li><strong>Modern:</strong> Renkli vurgularla düzenli, iki sütunlu profesyonel görünüm.</li>
+        <li><strong>Klasik:</strong> Merriweather serif fontuyla geleneksel ve resmi bir CV formatı. Tek sütunlu olduğu için internet üzerinden yapılan başvurularda en güvenli seçim.</li>
         <li><strong>Minimal:</strong> Sade tipografi ve bol boşlukla dikkat dağıtmayan tasarım.</li>
         <li><strong>Kreatif:</strong> Koyu renkli kenar çubuğuyla tasarım ve dijital alanlar için öne çıkan format.</li>
         <li><strong>Akademik:</strong> Times New Roman ile yapılandırılmış, akademik başvurulara uygun düzen.</li>
       </ul>
 
+      <h2>Mesleğe Göre CV Örnekleri</h2>
+      <p>Nereden başlayacağınızı bilmiyorsanız mesleğinize yakın bir örneği yükleyip üzerinden gidin. Her örneğin Türkçe ve İngilizce sürümü var.</p>
+      <ul class="seo-template-list">
+        <li><strong>Yeni mezun:</strong> Deneyiminiz azsa eğitimi öne alın; staj, bitirme projesi ve kulüp çalışmalarını yazın.</li>
+        <li><strong>Satış danışmanı:</strong> Hedef tutturma, günlük müşteri sayısı gibi rakamlar verin.</li>
+        <li><strong>Öğretmen:</strong> Ders verdiğiniz düzeyi, haftalık ders yükünü, kulüp ve proje çalışmalarını belirtin.</li>
+        <li><strong>Hemşire:</strong> Çalıştığınız servisleri, yatak sayısını ve sertifikalarınızı yazın.</li>
+        <li><strong>Garson:</strong> Salonun büyüklüğünü, kullandığınız adisyon programını, hijyen belgenizi ve dil bilginizi ekleyin.</li>
+        <li><strong>Muhasebe uzmanı:</strong> Hazırladığınız beyannameleri ve kullandığınız programları adıyla yazın.</li>
+        <li><strong>Müşteri temsilcisi:</strong> Günlük çağrı sayısı ve memnuniyet puanı gibi ölçülebilir sonuçları ekleyin.</li>
+        <li><strong>Yazılım mühendisi:</strong> Kullandığınız teknolojileri ve işinizin etkisini yazın, proje bağlantısı verin.</li>
+      </ul>
+      <button class="btn seo-examples-btn" type="button" data-action="open-examples">Örnek CV'leri aç</button>
+
       <h2>Sıkça Sorulan Sorular</h2>
-      <div class="seo-faq">
-        <h3>Bu CV oluşturucu gerçekten ücretsiz mi?</h3>
-        <p>Evet. Kayıt, ödeme veya abonelik gerekmez; tüm şablonlar ve PDF indirme özelliği ücretsizdir.</p>
-        <h3>CV bilgilerim nerede saklanıyor?</h3>
-        <p>Girdiğiniz bilgiler yalnızca kendi tarayıcınızda saklanır ve sunucuya hiçbir zaman gönderilmez.</p>
-        <h3>Verilerimi yedekleyebilir miyim?</h3>
-        <p>Evet, "Yedeği İndir (JSON)" butonuyla CV verinizi dosya olarak indirip, "Yedeği Yükle" ile istediğiniz zaman geri yükleyebilirsiniz.</p>
-      </div>
+      <h3>Bu CV oluşturucu gerçekten ücretsiz mi?</h3>
+      <p>Evet. Kayıt, ödeme veya abonelik gerekmez; tüm şablonlar ve PDF indirme özelliği ücretsizdir.</p>
+      <h3>CV bilgilerim nerede saklanıyor?</h3>
+      <p>Girdiğiniz bilgiler yalnızca kendi tarayıcınızda saklanır ve sunucuya hiçbir zaman gönderilmez. Ortak bir bilgisayar kullanıyorsanız işiniz bitince "Temizle" düğmesiyle silebilirsiniz.</p>
+      <h3>CV'mi PDF olarak nasıl kaydederim?</h3>
+      <p>"PDF olarak indir" düğmesine basın ve açılan yazdırma penceresinde hedef olarak "PDF olarak kaydet" seçeneğini işaretleyin.</p>
+      <h3>Verilerimi yedekleyebilir miyim?</h3>
+      <p>Evet, "Yedeği indir" düğmesiyle CV verinizi dosya olarak indirip "Yedeği yükle" ile istediğiniz zaman geri yükleyebilirsiniz.</p>
+      <h3>İngilizce CV hazırlayabilir miyim?</h3>
+      <p>Evet. "CV dili" ayarını İngilizce yaptığınızda bölüm başlıkları İngilizce basılır. Yazdığınız metinler otomatik çevrilmez; İngilizce örneklerden birini yükleyip üzerinden gidebilirsiniz.</p>
+      <h3>Hazırladığım CV işe alım yazılımlarında (ATS) okunur mu?</h3>
+      <p>PDF'teki yazılar resim değil, seçilebilir metindir; bu yüzden yazılımlar okuyabilir. En güvenli seçim tek sütunlu Klasik şablondur. Her şirketin yazılımı farklı olduğu için hiçbir araç kesin garanti veremez.</p>
 
       <p class="seo-signature">LokumLabs'tan sevgilerle.</p>
     </div>
   </section>
-
-  <script src="app.js"></script>
 </body>
 </html>

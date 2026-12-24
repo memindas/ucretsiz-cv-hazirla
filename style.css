@@ -1,12 +1,17 @@
+/* ==========================================================================
+   1. ARAYÜZ
+   ========================================================================== */
 :root {
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --bg-color: #f3f4f6;
-  --panel-bg: rgba(255, 255, 255, 0.85);
-  --border-color: #e5e7eb;
-  --text-main: #1f2937;
-  --text-muted: #6b7280;
-  --transition: all 0.3s ease;
+  --brand: #000080;
+  --brand-hover: #1a1a99;
+  --brand-soft: #eef0fc;
+  --ink: #171a2e;
+  --muted: #585c72;
+  --line: #d9dce8;
+  --surface: #ffffff;
+  --canvas: #e6e8f0;
+  --danger: #b42318;
+  --radius: 8px;
 }
 
 * {
@@ -15,1100 +20,1322 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
-  font-family: 'Inter', sans-serif;
-  background: var(--bg-color);
-  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+button, summary, label.btn, input[type="color"], input[type="checkbox"], select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible,
+.btn:focus-within {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-/* APP SHELL: uygulama ilk ekranda tam yüksekliği kaplar, SEO içeriği altında normal akışta kaydırılır */
-.app-shell {
-  height: 100vh;
-}
-
-/* APP LAYOUT */
+/* Uygulama ilk ekranı kaplar, tanıtım içeriği altında normal akışta kalır. */
 .app-layout {
   display: flex;
-  height: 100%;
-  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
 }
 
-/* LEFT PANEL: EDITOR */
+/* --- Editör --- */
 .editor-panel {
-  width: 400px;
-  background: var(--panel-bg);
-  backdrop-filter: blur(12px);
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
+  flex: 0 0 420px;
   overflow-y: auto;
-  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
-  z-index: 10;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
 }
 
 .editor-header {
-  padding: 1.5rem;
-  background: white;
-  border-bottom: 1px solid var(--border-color);
+  padding: 1.5rem 1.5rem 1.25rem;
 }
-
-.brand-logo-link {
+.brand-link {
   display: inline-block;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
 }
-
-.brand-logo {
-  height: 26px;
-  width: auto;
+.brand-link img {
   display: block;
 }
-
-.editor-header h2 {
+.editor-header h1 {
   font-size: 1.5rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #4f46e5, #ec4899);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
-
 .editor-header p {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-  margin-bottom: 0.75rem;
+  margin: 0.4rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
-
-.editor-header-actions {
-  display: flex;
-  flex-wrap: wrap;
+.editor-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
 }
+.editor-actions .btn {
+  justify-content: center;
+}
 
-.btn-secondary {
-  padding: 0.45rem 0.75rem;
-  border: 1px solid var(--border-color);
-  background: white;
-  color: var(--text-main);
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Inter', sans-serif;
-  transition: var(--transition);
-}
-.btn-secondary:hover {
-  background: #f3f4f6;
-  border-color: var(--primary);
-}
-.btn-file-label {
+.btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  margin: 0;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
-/* THEME SELECTOR */
-.theme-selector {
-  padding: 1.5rem;
-  border-bottom: 1px solid var(--border-color);
+.btn-primary {
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
 }
-.theme-selector h3 {
-  font-size: 0.9rem;
-  margin-bottom: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.btn-primary:hover {
+  background: var(--brand-hover);
 }
-.theme-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+
+.btn-add {
+  width: 100%;
+  min-height: 42px;
+  border: 1px dashed #a9adcf;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
-.theme-btn {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border-color);
-  background: white;
+.btn-add:hover {
+  border-style: solid;
+}
+
+.btn-remove {
+  min-height: 32px;
+  padding: 0 0.5rem;
+  border: 0;
   border-radius: 6px;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: var(--transition);
-  font-family: 'Inter', sans-serif;
+  background: none;
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 500;
 }
-.theme-btn:hover {
-  background: #f9fafb;
-}
-.theme-btn.active {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
+.btn-remove:hover {
+  background: #fdf0ee;
 }
 
-.accent-picker {
+.icon-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  line-height: 1;
+}
+.icon-btn:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+}
+
+/* --- Şablon, renk, boyut --- */
+.style-panel {
+  padding: 1.25rem 1.5rem;
+  border-block: 1px solid var(--line);
+  background: #f8f9fc;
+}
+.style-panel h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.theme-card {
+  position: relative;
+  border: 0;
+  background: none;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.theme-card svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.theme-card:hover svg {
+  box-shadow: 0 0 0 1px var(--brand);
+}
+.theme-card[aria-pressed="true"] {
+  color: var(--brand);
+  font-weight: 600;
+}
+.theme-card[aria-pressed="true"] svg {
+  box-shadow: 0 0 0 2px var(--brand);
+}
+.theme-tag {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #0b6b3a;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.theme-note {
+  min-height: 2.4rem;
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.style-row {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-top: 1rem;
 }
-.accent-picker label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin: 0;
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
-.accent-picker input[type="color"] {
-  width: 36px;
-  height: 32px;
-  padding: 2px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  cursor: pointer;
+.swatch,
+.swatches input[type="color"] {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
 }
-.accent-hint {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+.swatch-default {
+  width: auto;
+  padding: 0 0.6rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.swatches input[type="color"] {
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.swatches input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.swatches input[type="color"]::-webkit-color-swatch {
+  border: 4px solid #fff;
+  border-radius: 50%;
 }
 
-/* FOTOĞRAF YÜKLEYİCİ */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: #e4e7f2;
+}
+.segmented button {
+  min-height: 30px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.segmented button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(23 26 46 / 0.18);
+}
+
+/* --- Form --- */
+.form-sections {
+  padding-bottom: 2rem;
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.5rem;
+  font-weight: 600;
+  list-style: none;
+  user-select: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 auto;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+summary:hover {
+  background: #f8f9fc;
+}
+summary:focus-visible {
+  outline-offset: -2px;
+}
+.badge {
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.badge:empty {
+  display: none;
+}
+.details-body {
+  padding: 0.25rem 1.5rem 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+.form-group:last-child {
+  margin-bottom: 0;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.form-row .form-group {
+  margin-bottom: 0.9rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #b9bdce;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.93rem;
+}
+.form-group textarea {
+  display: block;
+  resize: vertical;
+}
+.form-group ::placeholder {
+  color: #7a7e93;
+}
+.form-group :is(input, textarea, select):focus {
+  outline: 2px solid var(--brand);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+.form-group [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.field-hint,
+.field-error,
+.panel-hint {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.field-error {
+  color: var(--danger);
+}
+.field-error:empty {
+  display: none;
+}
+.panel-hint {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+}
+
 .photo-uploader {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 .photo-preview {
+  display: grid;
+  place-items: center;
+  flex: none;
   width: 64px;
   height: 64px;
-  border-radius: 50%;
   overflow: hidden;
-  background: #f3f4f6;
-  border: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-align: center;
 }
 .photo-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.photo-placeholder {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  text-align: center;
-  padding: 0 4px;
+
+.list-item {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
-.photo-uploader-actions {
+.list-item-head {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  align-items: flex-start;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+.list-item-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* BÖLÜM DÜZENİ PANELİ */
-.layout-hint {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
+#layout-panel h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
 }
-#layout-panel h4 {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-  margin: 1rem 0 0.5rem;
-}
-#layout-panel h4:first-of-type {
+#layout-panel h3:first-child {
   margin-top: 0;
 }
 .layout-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  margin-bottom: 0.4rem;
-  background: #fafafa;
-  font-size: 0.85rem;
+  gap: 0.35rem;
+  padding: 0.3rem 0;
+  list-style: none;
 }
-.layout-check {
+.layout-row label {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin: 0;
-  cursor: pointer;
-}
-.layout-check input {
-  width: auto;
-}
-.layout-arrows {
-  display: flex;
-  gap: 0.25rem;
-}
-.layout-arrows button {
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--border-color);
-  background: white;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.layout-arrows button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-.layout-row-custom {
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
-  background: #fafafa;
-}
-.layout-row-custom .layout-row {
-  border: none;
-  background: none;
-  padding: 0 0 0.4rem;
-  margin-bottom: 0;
-}
-.layout-custom-title em {
-  color: var(--text-muted);
-  font-style: normal;
-  font-size: 0.75rem;
-}
-.custom-section-adder {
-  border-top: 1px dashed var(--border-color);
-  margin-top: 1rem;
-  padding-top: 1rem;
-}
-
-/* ACCORDION */
-.accordion-container {
-  padding: 1rem;
-}
-.accordion-item {
-  background: white;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-}
-.accordion-header {
-  padding: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  background: #f9fafb;
-  user-select: none;
-  transition: background 0.2s;
-}
-.accordion-header:hover {
-  background: #f3f4f6;
-}
-.accordion-body {
-  padding: 1rem;
-  display: none;
-  border-top: 1px solid var(--border-color);
-}
-.accordion-item.open .accordion-body {
-  display: block;
-}
-
-/* FORMS */
-.form-group {
-  margin-bottom: 1rem;
-}
-.form-row {
-  display: flex;
-  gap: 1rem;
-}
-.form-row .form-group {
   flex: 1;
-}
-label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-  color: var(--text-main);
-}
-input, textarea {
-  width: 100%;
-  padding: 0.6rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-family: 'Inter', sans-serif;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
   font-size: 0.9rem;
-  transition: border-color 0.2s;
-}
-input:focus, textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-}
-.btn-add {
-  width: 100%;
-  padding: 0.6rem;
-  background: #e0e7ff;
-  color: var(--primary);
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
   cursor: pointer;
-  margin-top: 0.5rem;
-  transition: background 0.2s;
 }
-.btn-add:hover {
-  background: #c7d2fe;
-}
-.btn-remove {
-  background: none;
-  border: none;
-  color: #ef4444;
-  font-size: 0.8rem;
-  cursor: pointer;
-  text-align: right;
-  width: 100%;
-  margin-top: 0.5rem;
-}
-.btn-remove:hover {
-  text-decoration: underline;
+.layout-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
 }
 
-/* DYNAMIC LISTS */
-.dynamic-item {
-  border: 1px solid #e5e7eb;
-  padding: 1rem;
-  border-radius: 6px;
-  margin-bottom: 1rem;
-  background: #fafafa;
-}
-
-/* RIGHT PANEL: PREVIEW */
+/* --- Önizleme --- */
 .preview-panel {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  background: #e5e7eb;
+  min-width: 0;
   overflow-y: auto;
-  align-items: center;
-  padding: 2rem;
+  padding: 0 2rem 2.5rem;
+  background: var(--canvas);
 }
-
 .preview-toolbar {
-  width: 100%;
-  max-width: 800px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.btn-download {
-  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: #10b981;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 0.9rem;
-  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
-  transition: transform 0.2s, box-shadow 0.2s;
+  gap: 0 1.25rem;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 1rem 0;
+  background: var(--canvas);
 }
-.btn-download:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
-}
-
-/* CV DOCUMENT BASE (A4) */
-.cv-document {
-  width: 210mm;
-  min-height: 297mm;
-  background: white;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  padding: 20mm;
-  position: relative;
-  overflow: hidden;
-  --cv-accent: #3b82f6;
-}
-
-.cv-empty-hint {
-  color: #999;
-  font-style: italic;
-}
-
-.cv-item, .cv-section {
-  break-inside: avoid;
-}
-
-.cv-photo {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: #e5e7eb;
-}
-.cv-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.theme-modern .cv-header,
-.theme-creative .cv-header {
-  gap: 1.5rem;
-}
-.theme-classic .cv-photo,
-.theme-minimal .cv-photo,
-.theme-academic .cv-photo {
-  margin: 0 auto 1rem;
-}
-
-
-/* ========================================================
-   THEME 1: MODERN (Default)
-   ======================================================== */
-.theme-modern {
-  font-family: 'Inter', sans-serif;
-  color: #333;
-}
-.theme-modern .cv-header {
-  border-bottom: 3px solid var(--cv-accent);
-  padding-bottom: 1.5rem;
-  margin-bottom: 1.5rem;
+.preview-status {
   display: flex;
-  justify-content: flex-start;
-  align-items: flex-end;
-}
-.theme-modern .cv-name-box h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: #111827;
-  margin-bottom: 0.25rem;
-}
-.theme-modern .cv-job-title {
-  font-size: 1.25rem;
-  color: var(--cv-accent);
-  font-weight: 600;
-}
-.theme-modern .cv-contact-info {
-  text-align: right;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
   font-size: 0.85rem;
-  color: #6b7280;
-  margin-left: auto;
+  color: var(--muted);
 }
-.theme-modern .cv-contact-item {
-  margin-bottom: 0.25rem;
-}
-.theme-modern .cv-body {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-}
-.theme-modern .cv-section-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #111827;
-  margin-bottom: 1rem;
-  letter-spacing: 1px;
-}
-.theme-modern .cv-section {
-  margin-bottom: 2rem;
-}
-.theme-modern .cv-list {
-  list-style: none;
-  font-size: 0.9rem;
-  color: #4b5563;
-}
-.theme-modern .cv-list li {
-  margin-bottom: 0.5rem;
-  padding-left: 1rem;
-  position: relative;
-}
-.theme-modern .cv-list li::before {
-  content: '•';
-  color: var(--cv-accent);
-  position: absolute;
-  left: 0;
-  font-weight: bold;
-}
-.theme-modern .cv-item {
-  margin-bottom: 1.5rem;
-}
-.theme-modern .cv-item-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.25rem;
-}
-.theme-modern .cv-item-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #1f2937;
-}
-.theme-modern .cv-item-date {
-  font-size: 0.85rem;
-  color: #6b7280;
+#page-count {
+  color: var(--ink);
   font-weight: 600;
 }
-.theme-modern .cv-item-subtitle {
-  font-size: 0.95rem;
-  color: var(--cv-accent);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-.theme-modern .cv-item-desc {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #4b5563;
-}
-.theme-modern #render-summary {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #4b5563;
-}
-
-
-/* ========================================================
-   THEME 2: CLASSIC (Merriweather)
-   ======================================================== */
-.theme-classic {
-  font-family: 'Merriweather', serif;
-  color: #222;
-}
-.theme-classic .cv-header {
-  text-align: center;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid #ccc;
-  padding-bottom: 1.5rem;
-}
-.theme-classic .cv-name-box h1 {
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 0.5rem;
-}
-.theme-classic .cv-job-title {
-  font-size: 1.2rem;
-  font-style: italic;
-  color: #555;
-  margin-bottom: 1rem;
-}
-.theme-classic .cv-contact-info {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  font-size: 0.85rem;
-  color: #444;
-}
-.theme-classic .cv-body {
-  display: block;
-}
-.theme-classic .cv-side-col {
-  margin-top: 2rem;
-}
-.theme-classic .cv-section-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #000;
-  border-bottom: 1px solid #000;
-  padding-bottom: 0.3rem;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-}
-.theme-classic .cv-section {
-  margin-bottom: 1.5rem;
-}
-.theme-classic .cv-item-header {
-  display: flex;
-  justify-content: space-between;
-}
-.theme-classic .cv-item-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.theme-classic .cv-item-subtitle {
-  font-style: italic;
-  font-size: 0.95rem;
-  margin-bottom: 0.4rem;
-}
-.theme-classic .cv-item-desc {
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-.theme-classic .cv-list {
-  list-style: square;
-  padding-left: 1.2rem;
-  font-size: 0.9rem;
-}
-
-
-/* ========================================================
-   THEME 3: MINIMAL
-   ======================================================== */
-.theme-minimal {
-  font-family: 'Inter', sans-serif;
-  color: #000;
-}
-.theme-minimal .cv-header {
-  margin-bottom: 3rem;
-}
-.theme-minimal .cv-name-box h1 {
-  font-size: 3rem;
-  font-weight: 300;
-  letter-spacing: -2px;
-  margin-bottom: 0.5rem;
-}
-.theme-minimal .cv-job-title {
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 1.5rem;
-}
-.theme-minimal .cv-contact-info {
-  display: flex;
-  gap: 2rem;
-  font-size: 0.8rem;
-  color: #888;
-}
-.theme-minimal .cv-body {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3rem;
-}
-.theme-minimal .cv-side-col {
-  order: -1;
-}
-.theme-minimal .cv-section-title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #999;
-  margin-bottom: 1rem;
-}
-.theme-minimal .cv-section {
-  margin-bottom: 2.5rem;
-}
-.theme-minimal .cv-item {
-  margin-bottom: 2rem;
-}
-.theme-minimal .cv-item-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-.theme-minimal .cv-item-subtitle {
-  font-size: 0.9rem;
-  color: #666;
-  margin-bottom: 0.5rem;
-}
-.theme-minimal .cv-item-date {
-  font-size: 0.8rem;
-  color: #aaa;
-  display: block;
-  margin-bottom: 0.5rem;
-}
-.theme-minimal .cv-item-desc {
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: #444;
-}
-.theme-minimal .cv-list {
-  list-style: none;
-  font-size: 0.9rem;
-  line-height: 1.8;
-}
-
-
-/* ========================================================
-   THEME 4: CREATIVE (Outfit Font)
-   ======================================================== */
-.theme-creative {
-  font-family: 'Outfit', sans-serif;
-  padding: 0; /* Remove default padding to allow edge-to-edge columns */
-  display: flex;
-  background: white;
-}
-.theme-creative .cv-header {
-  display: none; /* Moved into sidebar */
-}
-.theme-creative .cv-body {
-  display: flex;
-  width: 100%;
-}
-.theme-creative .cv-side-col {
-  background: #111827;
-  color: white;
-  padding: 40px 30px;
-}
-.theme-creative .cv-main-col {
-  padding: 40px;
-  background: #fdfdfd;
-}
-/* We need to inject the header info into the side col for creative theme via JS or CSS trick.
-   Since we don't want complex JS swapping, let's just make the header block part of the side-col visually via grid.
-   Not: cv-side-col/cv-main-col artık grid hücreleri; genişlikleri grid-template-columns belirler,
-   burada ayrıca width vermek (eski flex düzeninden kalma) hücre genişliğinin yüzdesi olarak
-   yanlış hesaplanıp kutuları daraltıyordu (Kreatif temada içerik beyaz zemine taşan görünüm). */
-.theme-creative.cv-document {
-  display: grid;
-  grid-template-columns: 35% 65%;
-  padding: 0;
-}
-.theme-creative .cv-header {
-  display: block;
-  grid-column: 1 / 2;
-  grid-row: 1 / 2;
-  background: #111827;
-  color: white;
-  padding: 40px 30px 0 30px;
-}
-.theme-creative .cv-body {
-  display: contents; /* Allows children to participate in the grid */
-}
-.theme-creative .cv-side-col {
-  grid-column: 1 / 2;
-  grid-row: 2 / 3;
-  padding: 20px 30px 40px 30px;
-}
-.theme-creative .cv-main-col {
-  grid-column: 2 / 3;
-  grid-row: 1 / 3;
-  padding: 40px;
-}
-.theme-creative .cv-name-box h1 {
-  font-size: 2.2rem;
-  line-height: 1.1;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-  color: #fff;
-}
-.theme-creative .cv-job-title {
-  color: #f43f5e;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-}
-.theme-creative .cv-contact-info {
-  font-size: 0.85rem;
-  color: #9ca3af;
-}
-.theme-creative .cv-contact-item {
-  margin-bottom: 0.75rem;
-}
-.theme-creative .cv-section-title {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #111827;
-  margin-bottom: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.theme-creative .cv-side-col .cv-section-title {
-  color: #fff;
-  border-bottom: 1px solid #374151;
-  padding-bottom: 0.5rem;
-}
-.theme-creative .cv-item-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-.theme-creative .cv-item-subtitle {
-  color: #f43f5e;
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-}
-.theme-creative .cv-item-date {
-  font-size: 0.85rem;
-  color: #6b7280;
-  background: #f3f4f6;
-  padding: 2px 8px;
-  border-radius: 12px;
-  display: inline-block;
-  margin-bottom: 0.5rem;
-}
-.theme-creative .cv-item-desc {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #4b5563;
-}
-.theme-creative .cv-item {
-  margin-bottom: 2rem;
-}
-.theme-creative .cv-list {
-  list-style: none;
-  color: #d1d5db;
-  font-size: 0.9rem;
-  line-height: 1.8;
-}
-
-
-/* ========================================================
-   THEME 5: ACADEMIC (Times / Structured)
-   ======================================================== */
-.theme-academic {
-  font-family: 'Times New Roman', Times, serif;
-  color: #000;
-  line-height: 1.5;
-}
-.theme-academic .cv-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.theme-academic .cv-name-box h1 {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 0.2rem;
-}
-.theme-academic .cv-job-title {
-  font-size: 1.1rem;
-  font-weight: normal;
-  margin-bottom: 0.5rem;
-}
-.theme-academic .cv-contact-info {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  font-size: 0.9rem;
-}
-.theme-academic .cv-contact-item::after {
-  content: '|';
-  margin-left: 1rem;
-  color: #999;
-}
-.theme-academic .cv-contact-item:last-child::after {
+#page-count:empty {
   display: none;
 }
-.theme-academic .cv-body {
-  display: block;
+#save-status.is-error {
+  color: var(--danger);
+  font-weight: 600;
 }
-.theme-academic .cv-section-title {
-  font-size: 1.1rem;
-  font-weight: bold;
-  border-bottom: 2px solid #000;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
+.preview-toolbar .btn-primary {
+  grid-row: 1 / span 2;
+  grid-column: 2;
 }
-.theme-academic .cv-section {
-  margin-bottom: 1.5rem;
+.print-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
 }
-.theme-academic .cv-item {
-  margin-bottom: 1rem;
+#preview-stage {
+  max-width: 210mm;
+  margin: 0 auto;
+}
+
+/* --- Örnek CV penceresi --- */
+.examples-dialog {
+  width: min(620px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+}
+.examples-dialog::backdrop {
+  background: rgb(23 26 46 / 0.5);
+}
+.examples-inner {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.examples-head {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 0.5rem;
 }
-.theme-academic .cv-item-header {
-  flex: 0 0 120px;
+.examples-head h2 {
+  font-size: 1.2rem;
+}
+.examples-inner > p {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.examples-inner > .examples-warning {
+  margin-top: 0.6rem;
+  color: var(--danger);
+}
+.examples-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+.example-card {
+  width: 100%;
+  height: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+}
+.example-card:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.example-card strong,
+.example-card span {
   display: block;
 }
-.theme-academic .cv-item-date {
-  font-weight: bold;
+.example-card span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* --- Bildirim --- */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
   font-size: 0.9rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 0.5rem);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 }
-.theme-academic .cv-item-title {
-  font-weight: bold;
-  font-size: 1rem;
-  display: inline;
+.toast.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
-.theme-academic .cv-item-subtitle {
-  font-style: italic;
-  display: inline;
-  margin-left: 0.5rem;
+.toast button {
+  flex: none;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  background: none;
+  color: #c3caff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.theme-academic .cv-item-desc {
-  margin-top: 0.2rem;
-  font-size: 0.95rem;
-}
-.theme-academic .cv-side-col {
-  margin-top: 2rem;
-}
-.theme-academic .cv-list {
-  list-style: disc;
-  padding-left: 1.5rem;
-  font-size: 0.95rem;
-}
-
-
-/* ========================================================
-   PRINT STYLES
-   ======================================================== */
-@media print {
-  @page {
-    size: A4;
-    /* Her sayfada tekrarlanan 2 cm kenar boşluğu: tek seferlik iç dolgu yerine
-       @page margin kullanılır, böylece çok sayfalı CV'lerde her sayfa aynı
-       boşluğu alır (aksi halde yalnızca ilk/son sayfa boşluk alır). */
-    margin: 20mm;
-  }
-  html, body {
-    background: white;
-  }
-  .no-print, .editor-panel, .preview-toolbar, .mobile-toggle-btn {
-    display: none !important;
-  }
-  .app-shell {
-    height: auto;
-  }
-  .app-layout {
-    display: block;
-    height: auto;
-  }
-  .preview-panel {
-    width: auto;
-    padding: 0;
-    background: white;
-    overflow: visible;
-  }
-  .cv-document {
-    /* @page margin zaten 2 cm boşluk sağladığı için burada tekrar padding
-       eklemiyoruz; genişlik/yükseklik de yazdırılabilir alana göre otomatik. */
-    width: auto;
-    min-height: 0;
-    padding: 0;
-    box-shadow: none;
-    margin: 0;
-  }
-  .theme-creative.cv-document {
-    padding: 0;
-  }
-  /* Chrome/Safari varsayılan olarak yazdırırken arka plan renklerini basmaz;
-     bu olmadan Kreatif temanın koyu kenar çubuğu ve vurgu renkleri kaybolur. */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    color-adjust: exact !important;
-  }
+.toast button:focus-visible {
+  outline-color: #fff;
 }
 
-/* ========================================================
-   SEO / TANITIM İÇERİĞİ (uygulamanın altında, normal akışta)
-   ======================================================== */
+.mobile-bar {
+  display: none;
+}
+
+/* --- Tanıtım içeriği --- */
 .seo-content {
-  background: white;
-  border-top: 1px solid var(--border-color);
-  padding: 3rem 1.5rem;
+  padding: 4rem 1.5rem;
+  border-top: 1px solid var(--line);
 }
 .seo-content-inner {
-  max-width: 760px;
+  max-width: 68ch;
   margin: 0 auto;
-  color: var(--text-main);
 }
 .seo-content h2 {
+  margin: 2.75rem 0 0.75rem;
   font-size: 1.4rem;
-  font-weight: 800;
-  margin: 2rem 0 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 .seo-content h2:first-child {
   margin-top: 0;
 }
 .seo-content h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin: 1.25rem 0 0.35rem;
+  margin: 1.5rem 0 0.3rem;
+  font-size: 1.02rem;
+  font-weight: 600;
 }
-.seo-content p {
-  font-size: 0.95rem;
+.seo-content p,
+.seo-content li {
+  color: #41455a;
   line-height: 1.7;
-  color: var(--text-muted);
+}
+.seo-content p + p {
+  margin-top: 0.8rem;
 }
 .seo-template-list {
+  margin-top: 0.6rem;
   padding-left: 1.2rem;
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--text-muted);
 }
-.seo-faq p {
-  margin-bottom: 0.5rem;
+.seo-examples-btn {
+  margin-top: 1rem;
 }
-.seo-signature {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px dashed var(--border-color);
-  font-style: italic;
+.seo-content .seo-signature {
+  margin-top: 2.5rem;
+  color: var(--ink);
   font-weight: 600;
-  color: var(--text-main);
-  text-align: right;
 }
 
-/* MOBİL DÜZENLEYİCİ AÇMA DÜĞMESİ */
-.mobile-toggle-btn {
-  display: none;
-  position: fixed;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 30;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
-  cursor: pointer;
-}
-
-/* ========================================================
-   MOBİL / DAR EKRAN DÜZENİ
-   `screen` ile sınırlı: A4 sayfa genişliği (~794px) bu eşiğin altında kaldığı
-   için `screen` olmadan yazdırma/PDF çıktısında da devreye girip düzeni
-   bozuyordu (ör. Modern temada boş ilk sayfa).
-   ======================================================== */
+/* --- Dar ekran: alt çubukla Düzenle / Önizle geçişi.
+   `screen` şarttır; A4 genişliği (~794px) bu eşiğin altında kaldığı için
+   aksi halde PDF çıktısında da devreye girer. --- */
 @media screen and (max-width: 900px) {
+  body {
+    padding-bottom: 72px;
+  }
   .app-layout {
-    flex-direction: column;
+    display: block;
+    height: auto;
   }
   .editor-panel {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 88vw;
-    max-width: 360px;
-    height: 100vh;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-    z-index: 40;
+    max-width: 640px;
+    margin: 0 auto;
+    border-right: 0;
   }
-  .editor-panel.mobile-open {
-    transform: translateX(0);
-    box-shadow: 8px 0 24px rgba(0,0,0,0.25);
+  .editor-header,
+  .style-panel,
+  .details-body {
+    padding-inline: 1rem;
+  }
+  summary {
+    padding-inline: 1rem;
+  }
+  /* 16px altındaki alanlara dokununca iOS sayfayı yakınlaştırır. */
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 16px;
+  }
+  .icon-btn,
+  .btn-remove {
+    min-width: 40px;
+    min-height: 40px;
   }
   .preview-panel {
-    width: 100vw;
-    padding: 1rem 0.5rem 5rem;
+    min-height: calc(100vh - 72px);
+    padding: 0 0.75rem 1.5rem;
+  }
+  .preview-toolbar {
+    display: block;
+    position: static;
+    padding: 0.9rem 0;
+  }
+  .preview-toolbar .btn-primary {
+    display: none;
+  }
+  [data-view="edit"] .preview-panel,
+  [data-view="preview"] .editor-panel {
+    display: none;
+  }
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .mobile-bar .segmented button {
+    min-height: 38px;
+    font-size: 0.88rem;
+  }
+  .toast {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    width: max-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   2. CV BELGESİ — ortak kurallar
+   Harf aralığı 0.06em'i geçmemeli: bazı PDF okuyucular daha genişini
+   "P R O F İ L" gibi ayrı harfler olarak okur ve başlığı tanımaz.
+   Tüm ölçüler em cinsindendir; böylece "Yazı boyutu" ayarı (--cv-scale)
+   belgenin tamamını orantılı büyütüp küçültür.
+   ========================================================================== */
+.cv-document {
+  --cv-accent: #2563eb;
+  --cv-scale: 1;
+  --cv-margin: 15mm;
+  width: 210mm;
+  min-height: 297mm;
+  padding: var(--cv-margin);
+  background: #fff;
+  color: #2b2f3a;
+  font-size: calc(10pt * var(--cv-scale));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 2px rgb(23 26 46 / 0.12), 0 8px 24px rgb(23 26 46 / 0.1);
+}
+.cv-document.is-placeholder > * {
+  opacity: 0.4;
+}
+.cv-document a {
+  color: inherit;
+  text-decoration: none;
+}
+.cv-document ul {
+  list-style: none;
+}
+.cv-photo {
+  display: block;
+  flex: none;
+  width: 7.2em;
+  height: 7.2em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.cv-full-name {
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+.cv-section {
+  margin-bottom: 1.7em;
+}
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+.cv-section-title {
+  line-height: 1.3;
+  break-after: avoid;
+}
+.cv-item {
+  margin-bottom: 1.1em;
+  break-inside: avoid;
+}
+.cv-item:last-child {
+  margin-bottom: 0;
+}
+.cv-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+.cv-item-title {
+  font-size: 1.1em;
+  line-height: 1.35;
+}
+.cv-item-date {
+  flex: none;
+  white-space: nowrap;
+}
+.cv-item-desc {
+  margin-top: 0.25em;
+}
+.cv-bullets li {
+  position: relative;
+  padding-left: 1.1em;
+}
+.cv-bullets li::before {
+  content: '•';
+  position: absolute;
+  left: 0.1em;
+}
+.cv-section-summary p + p {
+  margin-top: 0.5em;
+}
+
+/* --- 2.1 Modern --- */
+.theme-modern {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.theme-modern .cv-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6em;
+  margin-bottom: 1.8em;
+  padding-bottom: 1.4em;
+  border-bottom: 2.5px solid var(--cv-accent);
+}
+.theme-modern .cv-name-box {
+  flex: 1;
+}
+.theme-modern .cv-full-name {
+  color: #111827;
+  font-size: 2.7em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.theme-modern .cv-name-long {
+  font-size: 2.1em;
+}
+.theme-modern .cv-job-title {
+  margin-top: 0.2em;
+  color: var(--cv-accent);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+.theme-modern .cv-contact {
+  max-width: 45%;
+  color: #4b5563;
+  font-size: 0.95em;
+  text-align: right;
+}
+.theme-modern .cv-body {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  gap: 2.4em;
+}
+.theme-modern .cv-body-single {
+  grid-template-columns: 1fr;
+}
+.theme-modern .cv-section-title {
+  margin-bottom: 0.7em;
+  color: #111827;
+  font-size: 1.08em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.theme-modern .cv-item-title {
+  color: #111827;
+  font-weight: 700;
+}
+.theme-modern .cv-item-date {
+  color: #5b6272;
+  font-size: 0.92em;
+  font-weight: 500;
+}
+.theme-modern .cv-item-subtitle {
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+.theme-modern .cv-list li {
+  position: relative;
+  margin-bottom: 0.35em;
+  padding-left: 1.1em;
+}
+.theme-modern .cv-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--cv-accent);
+}
+
+/* --- 2.2 Klasik --- */
+.theme-classic {
+  color: #222;
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: calc(9.4pt * var(--cv-scale));
+  line-height: 1.6;
+}
+.theme-classic .cv-header {
+  margin-bottom: 1.8em;
+  padding-bottom: 1.4em;
+  border-bottom: 1px solid #bbb;
+  text-align: center;
+}
+.theme-classic .cv-photo,
+.theme-academic .cv-photo {
+  margin: 0 auto 1em;
+}
+.theme-classic .cv-full-name {
+  color: var(--cv-accent);
+  font-size: 2.6em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.theme-classic .cv-job-title {
+  margin-top: 0.3em;
+  color: #444;
+  font-size: 1.25em;
+  font-style: italic;
+}
+.theme-classic .cv-contact,
+.theme-academic .cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2em 1.6em;
+  margin-top: 0.9em;
+}
+.theme-classic .cv-side-col,
+.theme-academic .cv-side-col {
+  margin-top: 1.7em;
+}
+.theme-classic .cv-body-single .cv-side-col,
+.theme-academic .cv-body-single .cv-side-col {
+  margin-top: 0;
+}
+.theme-classic .cv-section-title {
+  margin-bottom: 0.8em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--cv-accent);
+  color: var(--cv-accent);
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.theme-classic .cv-item-title {
+  font-weight: 700;
+}
+.theme-classic .cv-item-subtitle,
+.theme-academic .cv-item-subtitle {
+  font-style: italic;
+}
+/* Tek sütunlu temalarda kısa listeler yan yana akar, sayfayı uzatmaz. */
+.theme-classic .cv-side-col .cv-list,
+.theme-academic .cv-side-col .cv-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 2em;
+}
+.theme-classic .cv-list li,
+.theme-academic .cv-list li {
+  position: relative;
+  padding-left: 1em;
+}
+.theme-classic .cv-list li::before,
+.theme-academic .cv-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+}
+
+/* --- 2.3 Minimal --- */
+.theme-minimal {
+  color: #333;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+}
+.theme-minimal .cv-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 2.8em;
+}
+.theme-minimal .cv-photo {
+  grid-column: 2;
+}
+.theme-minimal .cv-name-box {
+  grid-column: 1;
+  grid-row: 1;
+}
+.theme-minimal .cv-full-name {
+  color: #111;
+  font-size: 3.1em;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.theme-minimal .cv-job-title {
+  margin-top: 0.5em;
+  color: var(--cv-accent);
+  font-size: 1.05em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.theme-minimal .cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.2em 2em;
+  margin-top: 1.4em;
+  color: #595959;
+  font-size: 0.93em;
+}
+.theme-minimal .cv-body {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 3em;
+}
+.theme-minimal .cv-body-single {
+  grid-template-columns: 1fr;
+}
+/* Yan sütun solda görünür ama HTML'de sonra gelir. `order` kullanılmaz: PDF'teki metin sırasını da değiştirir. */
+.theme-minimal .cv-body:not(.cv-body-single) .cv-main-col {
+  grid-area: 1 / 2;
+}
+.theme-minimal .cv-body:not(.cv-body-single) .cv-side-col {
+  grid-area: 1 / 1;
+}
+.theme-minimal .cv-section {
+  margin-bottom: 2.2em;
+}
+.theme-minimal .cv-section-title {
+  margin-bottom: 0.9em;
+  color: #666;
+  font-size: 0.88em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.theme-minimal .cv-item {
+  margin-bottom: 1.5em;
+}
+.theme-minimal .cv-item-title {
+  color: #111;
+  font-weight: 600;
+}
+.theme-minimal .cv-item-date {
+  color: #666;
+  font-size: 0.92em;
+}
+.theme-minimal .cv-item-subtitle {
+  color: #595959;
+}
+
+/* --- 2.4 Kreatif --- */
+.theme-creative {
+  --cv-side-width: 34%;
+  --cv-side-bg: #111827;
+  padding: 0;
+  background: linear-gradient(to right, var(--cv-side-bg) var(--cv-side-width), #fff var(--cv-side-width));
+  color: #3b4250;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: calc(10.5pt * var(--cv-scale));
+}
+.theme-creative .cv-body {
+  display: grid;
+  grid-template-columns: var(--cv-side-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+/* Solda üstte kimlik, altında yan sütun; ana sütun sağda ikisi boyunca iner. */
+.theme-creative .cv-main-col {
+  grid-area: 1 / 2 / span 2;
+  padding: var(--cv-margin) 11mm;
+}
+.theme-creative .cv-header,
+.theme-creative .cv-side-col {
+  /* Koyu zeminde okunabilir kalması için vurgu rengi açılır. */
+  --cv-accent-light: color-mix(in srgb, var(--cv-accent) 55%, #fff);
+  padding: var(--cv-margin) 9mm;
+  color: #d5d9e2;
+}
+.theme-creative .cv-header {
+  grid-area: 1 / 1;
+  padding-bottom: 0;
+}
+.theme-creative .cv-side-col {
+  grid-area: 2 / 1;
+  /* Üst dolgu sonraki sayfaların kenar boşluğudur; ilk sayfada kimlikle arayı açmasın. */
+  margin-top: calc(2.2em - var(--cv-margin));
+}
+.theme-creative .cv-photo {
+  width: 8.5em;
+  height: 8.5em;
+  margin-bottom: 1.4em;
+}
+.theme-creative .cv-full-name {
+  color: #fff;
+  font-size: 2.35em;
+  font-weight: 800;
+}
+.theme-creative .cv-name-long {
+  font-size: 1.75em;
+}
+.theme-creative .cv-job-title {
+  margin-top: 0.4em;
+  color: var(--cv-accent-light);
+  font-size: 1.15em;
+}
+.theme-creative .cv-contact {
+  margin-top: 1.5em;
+  font-size: 0.94em;
+}
+.theme-creative .cv-contact li {
+  margin-bottom: 0.45em;
+}
+.theme-creative .cv-section-title {
+  margin-bottom: 0.7em;
+  color: #111827;
+  font-size: 1.25em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.theme-creative .cv-side-col .cv-section-title {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid #3d4657;
+  color: #fff;
+  font-size: 1.1em;
+}
+.theme-creative .cv-item-title {
+  color: #111827;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.theme-creative .cv-side-col .cv-item-title {
+  color: #fff;
+}
+.theme-creative .cv-item-date {
+  padding: 0.1em 0.7em;
+  border-radius: 999px;
+  background: #eef0f4;
+  color: #4b5563;
+  font-size: 0.88em;
+}
+.theme-creative .cv-side-col .cv-item-date {
+  background: #2a3344;
+  color: #d5d9e2;
+}
+.theme-creative .cv-item-subtitle {
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+.theme-creative .cv-side-col .cv-item-subtitle {
+  color: var(--cv-accent-light);
+}
+.theme-creative .cv-list li {
+  margin-bottom: 0.3em;
+}
+
+/* --- 2.5 Akademik --- */
+.theme-academic {
+  color: #000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(11pt * var(--cv-scale));
+  line-height: 1.42;
+}
+.theme-academic .cv-header {
+  margin-bottom: 1.6em;
+  text-align: center;
+}
+.theme-academic .cv-full-name {
+  color: var(--cv-accent);
+  font-size: 1.9em;
+  font-weight: 700;
+}
+.theme-academic .cv-job-title {
+  margin-top: 0.15em;
+  font-size: 1.1em;
+}
+.theme-academic .cv-contact {
+  margin-top: 0.5em;
+  font-size: 0.95em;
+}
+.theme-academic .cv-section-title {
+  margin-bottom: 0.6em;
+  border-bottom: 1.5px solid var(--cv-accent);
+  color: var(--cv-accent);
+  font-size: 1.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+/* Tarih solda sabit sütunda, içerik sağda. */
+.theme-academic .cv-main-col .cv-item {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  column-gap: 1em;
+  margin-bottom: 0.8em;
+}
+.theme-academic .cv-main-col .cv-item > *,
+.theme-academic .cv-main-col .cv-item-title {
+  grid-column: 2;
+}
+.theme-academic .cv-main-col .cv-item-head {
+  display: contents;
+}
+.theme-academic .cv-main-col .cv-item-date {
+  grid-column: 1;
+  grid-row: 1;
+  white-space: normal;
+}
+.theme-academic .cv-item-title {
+  font-size: 1em;
+  font-weight: 700;
+}
+.theme-academic .cv-item-desc {
+  margin-top: 0.1em;
+}
+
+
+/* ==========================================================================
+   3. YAZDIRMA / PDF
+   Sayfa kenar boşluğu sıfırdır; böylece tarayıcı kendi tarih/adres satırlarını
+   CV'ye basamaz ve Kreatif temanın kenar çubuğu sayfa kenarına kadar uzanır.
+   Boşluk belgenin iç dolgusundan gelir, `box-decoration-break: clone` onu her
+   sayfada tekrarlar.
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    background: none;
+  }
+  .editor-panel, .preview-toolbar, .mobile-bar, .toast, .examples-dialog, .seo-content, .cv-document.is-placeholder {
+    display: none !important;
+  }
+  .app-layout, .preview-panel {
+    display: block !important;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+  #preview-stage {
+    max-width: none;
   }
   .cv-document {
-    width: 100%;
-    max-width: 210mm;
-    min-height: auto;
-    padding: 8mm;
+    zoom: 1 !important;
+    width: auto;
+    min-height: 0;
+    background: none;
+    box-shadow: none;
   }
-  .mobile-toggle-btn {
-    display: block;
+  .cv-document,
+  .theme-creative .cv-side-col,
+  .theme-creative .cv-main-col {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* Kök öğenin zemini her sayfanın tamamını boyar; son sayfa kısa kalsa da çubuk tam iner. */
+  html[data-cv-theme="theme-creative"] {
+    background: linear-gradient(to right, #111827 34%, #fff 34%);
   }
 }

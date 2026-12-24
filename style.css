@@ -1016,8 +1016,16 @@ summary:focus-visible {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+/* Tarih sağa yaslanmaz: bazı PDF okuyucular sağdaki tarihleri ait oldukları işten ayırıyor. */
+.theme-classic .cv-item-head {
+  display: block;
+}
 .theme-classic .cv-item-title {
+  display: inline;
   font-weight: 700;
+}
+.theme-classic .cv-item-title + .cv-item-date::before {
+  content: '| ';
 }
 .theme-classic .cv-item-subtitle,
 .theme-academic .cv-item-subtitle {
